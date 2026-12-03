@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجمعية أتلتيك سلا الرياضية | Association Athletic Salé Sportive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        club: {
+                            blue: '#0B3D91',
+                            darkBlue: '#072760',
+                            cyan: '#18C5D8',
+                            sky: '#38BDF8',
+                            red: '#D61F1F',
+                            gold: '#FACC15',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #EFF6FF;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body.has-bottom-nav {
+            padding-bottom: 96px;
+        }
+        img, svg, video, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+        button, a, input, select, textarea {
+            min-height: 44px;
+        }
+        .nav-tap {
+            min-width: 44px;
+            min-height: 44px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideDown 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-4 right-4 z-50 flex flex-col items-center pointer-events-none gap-2"></div>
+
+    <!-- Live Urgent Alert Banner (Internal Only) -->
+    <div id="live-urgent-banner" class="hidden bg-club-red text-white px-4 py-2.5 shadow-md border-b border-club-gold/50 sticky top-0 z-50">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-sm font-bold">
+                <i class="fa-solid fa-bell fa-shake text-club-gold shrink-0"></i>
+                <span id="live-urgent-text" class="line-clamp-2">تنبيه عاجل جديد من إدارة النادي</span>
+            </div>
+            <button onclick="dismissUrgentBanner()" class="bg-white/20 hover:bg-white/30 px-3 py-2 rounded-lg text-sm font-bold shrink-0">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Top App Header -->
+    <header class="bg-gradient-to-l from-club-darkBlue via-club-blue to-[#104EB3] text-white sticky top-0 z-40 shadow-lg border-b-2 border-club-cyan">
+        <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+            <!-- Mobile Hamburger (Only visible when authorized) -->
+            <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="فتح القائمة" class="hidden items-center justify-center w-11 h-11 rounded-xl bg-club-darkBlue/90 border border-club-cyan/60 text-white shrink-0">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+
+            <!-- Club Brand & Exact Logo -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 drop-shadow-md">
+                    <img src="1000250664.jpg" alt="شعار الجمعية أتلتيك سلا الرياضية" onerror="this.style.display='none'; document.getElementById('fallback-header-svg').style.display='block';" class="w-11 h-11 sm:w-12 sm:h-12 object-contain rounded-lg">
+                    <svg id="fallback-header-svg" style="display:none;" viewBox="0 0 200 225" class="w-11 h-11 sm:w-12 sm:h-12" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="shieldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38E8F8"/>
+                                <stop offset="100%" stop-color="#0EA5E9"/>
+                            </linearGradient>
+                            <linearGradient id="topRed" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#EF4444"/>
+                                <stop offset="50%" stop-color="#DC2626"/>
+                                <stop offset="100%" stop-color="#B91C1C"/>
+                            </linearGradient>
+                            <linearGradient id="bottomBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1D4ED8"/>
+                                <stop offset="50%" stop-color="#0B3D91"/>
+                                <stop offset="100%" stop-color="#062356"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M100 6 C125 32, 158 42, 185 42 C175 68, 178 92, 188 118 C196 142, 185 182, 100 218 C15 182, 4 142, 12 118 C22 92, 25 68, 15 42 C42 42, 75 32, 100 6 Z" fill="url(#shieldBorder)" stroke="#0891B2" stroke-width="3"/>
+                        <path d="M100 16 C122 39, 152 49, 174 49 C165 72, 168 94, 177 117 C184 138, 174 173, 100 206 C26 173, 16 138, 23 117 C32 94, 35 72, 26 49 C48 49, 78 39, 100 16 Z" fill="url(#bottomBlue)"/>
+                        <path d="M100 16 C122 39, 152 49, 174 49 C168 64, 168 76, 170 86 L30 86 C32 76, 32 64, 26 49 C48 49, 78 39, 100 16 Z" fill="url(#topRed)"/>
+                        <rect x="29" y="84" width="142" height="5" fill="#38BDF8"/>
+                        <text x="100" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-weight="900" font-size="25" letter-spacing="1.5">ATHLETIC</text>
+                        <rect x="24" y="114" width="32" height="24" rx="3" fill="#38BDF8" opacity="0.85"/>
+                        <text x="40" y="132" text-anchor="middle" fill="#FACC15" font-family="Arial Black, sans-serif" font-weight="900" font-size="18">20</text>
+                        <rect x="144" y="114" width="32" height="24" rx="3" fill="#38BDF8" opacity="0.85"/>
+                        <text x="160" y="132" text-anchor="middle" fill="#FACC15" font-family="Arial Black, sans-serif" font-weight="900" font-size="18">26</text>
+                        <circle cx="100" cy="130" r="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <polygon points="100,116 112,125 107,139 93,139 88,125" fill="#DC2626"/>
+                        <text x="100" y="188" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="7.5" letter-spacing="0.4">ASSOCIATION ATHLETIC SALÉ SPORTIVE</text>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-sm sm:text-base leading-tight text-white truncate">الجمعية أتلتيك سلا الرياضية</h1>
+                        <span class="bg-club-gold text-club-darkBlue text-xs font-black px-2 py-0.5 rounded-md shrink-0">2026</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span id="user-badge-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                        <span id="current-user-status" class="text-xs text-cyan-200 font-semibold truncate">بوابة النادي — مرحباً بالجميع</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auth Action Button -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="auth-header-btn" onclick="handleHeaderAuthClick()" class="flex items-center gap-1.5 bg-club-darkBlue/90 hover:bg-club-darkBlue active:scale-95 transition-all px-3 py-2 rounded-full border border-club-cyan/70 text-xs sm:text-sm font-bold shadow-sm">
+                    <i id="auth-header-icon" class="fa-solid fa-right-to-bracket text-club-gold"></i>
+                    <span id="auth-header-label">دخول / تسجيل</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible Mobile Navigation Menu (Internal Only) -->
+        <nav id="mobile-nav-drawer" class="hidden bg-club-darkBlue border-t border-club-cyan/30 px-4 py-3 space-y-1.5">
+            <button onclick="selectMobileTab('dashboard')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-white/10 text-white font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-house text-club-cyan"></i><span>الرئيسية</span>
+            </button>
+            <button onclick="selectMobileTab('players')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-white/10 text-white font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-users text-club-cyan"></i><span>اللاعبون</span>
+            </button>
+            <button onclick="selectMobileTab('attendance')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-white/10 text-white font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-check text-club-cyan"></i><span>الحضور</span>
+            </button>
+            <button onclick="selectMobileTab('injuries')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-white/10 text-white font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-kit-medical text-club-cyan"></i><span>الإصابات</span>
+            </button>
+            <button onclick="selectMobileTab('carpool')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-white/10 text-white font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-car-side text-club-cyan"></i><span>السيارات</span>
+            </button>
+            <button onclick="selectMobileTab('finance')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-white/10 text-white font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-wallet text-club-cyan"></i><span>المالية</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- PUBLIC / PENDING LANDING VIEW (No Internal Club Data Exposed)             -->
+    <!-- ========================================================================= -->
+    <section id="public-landing-view" class="max-w-2xl mx-auto px-4 py-6 space-y-5">
+        
+        <!-- Pending Account Notice (Shown ONLY if logged in as a pending player) -->
+        <div id="pending-account-banner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2 text-amber-800 font-extrabold text-base">
+                <i class="fa-solid fa-hourglass-half text-amber-600"></i>
+                <span>طلبك مسجل بنجاح وهو الآن قيد مراجعة المدرب / الإدارة</span>
+            </div>
+            <p class="text-sm text-amber-800 leading-relaxed">
+                بمجرد موافقة المدرب على طلب انضمامك، ستُفتح لك جميع فضاءات النادي الداخلية (لائحة الفريق، الحضور، العيادة، والتنقل المشترك).
+            </p>
+        </div>
+
+        <!-- Club Showcase Card -->
+        <div class="bg-white rounded-3xl shadow-md border border-blue-100 overflow-hidden">
+            <!-- Team Photo Banner (1000273325.jpg with SVG fallback) -->
+            <div class="relative bg-club-darkBlue min-h-[260px] sm:min-h-[320px] flex items-center justify-center overflow-hidden">
+                <img src="1000273325.jpg" alt="لاعبي الجمعية أتلتيك سلا الرياضية" onerror="this.style.display='none'; document.getElementById('fallback-hero-banner').style.display='flex';" class="w-full h-64 sm:h-80 object-cover object-center">
+                
+                <!-- Fallback Hero Banner -->
+                <div id="fallback-hero-banner" style="display:none;" class="w-full h-64 sm:h-80 bg-gradient-to-br from-club-darkBlue via-club-blue to-club-red/80 flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-club-cyan/50 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-futbol text-5xl text-club-gold animate-pulse"></i>
+                    </div>
+                    <p class="text-cyan-200 font-extrabold text-sm tracking-widest uppercase">ASSOCIATION ATHLETIC SALÉ SPORTIVE</p>
+                </div>
+
+                <div class="absolute inset-0 bg-gradient-to-t from-club-darkBlue via-club-darkBlue/45 to-transparent"></div>
+                
+                <!-- Exact Club Crest Overlay (1000250664.jpg with SVG fallback) -->
+                <div class="absolute bottom-3 right-4 left-4 flex items-end gap-3.5">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 p-1.5 shadow-xl border-2 border-club-cyan shrink-0 flex items-center justify-center">
+                        <img src="1000250664.jpg" alt="شعار الجمعية أتلتيك سلا الرياضية" onerror="this.style.display='none'; document.getElementById('fallback-crest-svg').style.display='block';" class="w-full h-full object-contain">
+                        <svg id="fallback-crest-svg" style="display:none;" viewBox="0 0 200 225" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M100 6 C125 32, 158 42, 185 42 C175 68, 178 92, 188 118 C196 142, 185 182, 100 218 C15 182, 4 142, 12 118 C22 92, 25 68, 15 42 C42 42, 75 32, 100 6 Z" fill="#18C5D8" stroke="#0891B2" stroke-width="3"/>
+                            <path d="M100 16 C122 39, 152 49, 174 49 C165 72, 168 94, 177 117 C184 138, 174 173, 100 206 C26 173, 16 138, 23 117 C32 94, 35 72, 26 49 C48 49, 78 39, 100 16 Z" fill="#0B3D91"/>
+                            <path d="M100 16 C122 39, 152 49, 174 49 C168 64, 168 76, 170 86 L30 86 C32 76, 32 64, 26 49 C48 49, 78 39, 100 16 Z" fill="#D61F1F"/>
+                            <rect x="29" y="84" width="142" height="5" fill="#38BDF8"/>
+                            <text x="100" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-weight="900" font-size="25" letter-spacing="1.5">ATHLETIC</text>
+                            <text x="40" y="132" text-anchor="middle" fill="#FACC15" font-family="Arial Black, sans-serif" font-weight="900" font-size="18">20</text>
+                            <text x="160" y="132" text-anchor="middle" fill="#FACC15" font-family="Arial Black, sans-serif" font-weight="900" font-size="18">26</text>
+                            <circle cx="100" cy="130" r="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                            <polygon points="100,116 112,125 107,139 93,139 88,125" fill="#DC2626"/>
+                            <text x="100" y="188" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="7.5">ASSOCIATION ATHLETIC SALÉ SPORTIVE</text>
+                        </svg>
+                    </div>
+                    <div class="text-white pb-1 min-w-0">
+                        <span class="inline-block bg-club-red text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">مدينة سلا • 2026</span>
+                        <h2 class="text-lg sm:text-2xl font-black leading-tight">الجمعية أتلتيك سلا الرياضية</h2>
+                        <p class="text-xs sm:text-sm font-bold text-cyan-200 tracking-wide">Association Athletic Salé Sportive</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Club Motto & Actions -->
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Motto Banner -->
+                <div class="bg-gradient-to-l from-club-blue to-club-darkBlue text-white rounded-2xl p-4 text-center shadow-sm border border-club-cyan/40">
+                    <p class="text-lg sm:text-xl font-black text-club-gold tracking-wide">
+                        "نحن عائلة وليس مجرد نادي"
+                    </p>
+                </div>
+
+                <!-- Registration & Login Buttons -->
+                <div id="public-auth-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="openAuthModal('register')" class="w-full bg-club-red hover:bg-red-700 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-base transition-transform active:scale-95">
+                        <i class="fa-solid fa-user-plus text-lg"></i>
+                        <span>تسجيل لاعب جديد</span>
+                    </button>
+                    <button onclick="openAuthModal('login')" class="w-full bg-club-blue hover:bg-club-darkBlue text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-base transition-transform active:scale-95">
+                        <i class="fa-solid fa-right-to-bracket text-lg text-club-gold"></i>
+                        <span>دخول الأعضاء والمدرب</span>
+                    </button>
+                </div>
+
+                <!-- Club Contact Buttons -->
+                <div class="pt-3 border-t border-blue-100 space-y-2.5">
+                    <h3 class="text-sm font-extrabold text-club-darkBlue text-center">تواصل مباشرة مع إدارة النادي</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <a href="tel:0661898659" class="flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-club-darkBlue border border-blue-200 font-extrabold py-3 px-4 rounded-xl text-sm transition-colors">
+                            <i class="fa-solid fa-phone text-club-blue text-base"></i>
+                            <span>اتصال: 0661898659</span>
+                        </a>
+
+                        <a href="https://wa.me/212661898659" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب النادي</span>
+                        </a>
+
+                        <a href="https://www.facebook.com/search/top?q=Association%20Athletic%20Sal%C3%A9%20Sportive" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-blue-700 text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow-sm transition-colors">
+                            <i class="fa-brands fa-facebook text-lg"></i>
+                            <span>صفحة فيسبوك</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- INTERNAL CLUB SYSTEM (Strictly Hidden Until Approved by Coach/Admin)      -->
+    <!-- ========================================================================= -->
+    <main id="internal-app-main" class="hidden max-w-2xl mx-auto px-4 pt-4">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-content space-y-5">
+            <!-- Club Hero Card -->
+            <div class="bg-gradient-to-l from-club-blue to-[#1453B8] text-white rounded-3xl p-4 shadow-md border border-club-cyan/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-14 h-14 bg-white rounded-2xl p-1 border border-club-cyan shrink-0 hidden sm:flex items-center justify-center">
+                        <img src="1000250664.jpg" alt="شعار النادي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-12 h-12 object-contain">
+                        <div style="display:none;" class="w-12 h-12 rounded-xl bg-club-blue text-club-gold font-black items-center justify-center text-sm">AAS</div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-extrabold text-club-darkBlue bg-club-cyan px-2.5 py-0.5 rounded-full">الموسم 2026</span>
+                            <span class="text-xs font-extrabold text-white bg-club-red px-2 py-0.5 rounded-full">سلا</span>
+                        </div>
+                        <h2 class="text-lg font-extrabold text-white mt-1.5">الجمعية أتلتيك سلا الرياضية</h2>
+                        <p class="text-sm text-blue-100 mt-0.5">"نحن عائلة وليس مجرد نادي"</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                    <button onclick="openModal('modal-change-pin')" class="admin-only hidden text-cyan-100 hover:text-white px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-key"></i>
+                        <span>رمز الإدارة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Approvals & Users Management Card (Admin Only) -->
+            <div id="admin-approvals-card" class="admin-only hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-club-cyan space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-gray-900 text-base">طلبات تسجيل اللاعبين وإدارة الأدوار</h3>
+                            <p class="text-xs text-gray-500">قبول اللاعبين، تعيين مشرف عام، أو حذف حساب مسجل بالخطأ</p>
+                        </div>
+                    </div>
+                    <span id="pending-count-badge" class="bg-club-red text-white text-xs font-extrabold px-2.5 py-1 rounded-full">0 قيد المراجعة</span>
+                </div>
+
+                <div id="pending-players-list" class="space-y-2.5"></div>
+
+                <div class="pt-2 border-t border-gray-100">
+                    <h4 class="text-sm font-extrabold text-club-darkBlue mb-2">الحسابات المعتمدة وتعيين (مشرف عام) أو الحذف:</h4>
+                    <div id="approved-users-roles-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div onclick="switchTab('players')" class="bg-white p-4 rounded-2xl shadow-sm border border-blue-100 cursor-pointer min-h-[44px] hover:border-club-blue transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-club-blue flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="text-xs font-bold text-club-blue bg-blue-50 px-2.5 py-1 rounded-lg">المعتمدون</span>
+                    </div>
+                    <div class="text-2xl font-black text-gray-900" id="stat-total-players">0</div>
+                    <div class="text-sm text-gray-600 font-semibold mt-0.5">اللاعبون المقبولون في اللائحة</div>
+                </div>
+
+                <div onclick="switchTab('attendance')" class="bg-white p-4 rounded-2xl shadow-sm border border-blue-100 cursor-pointer min-h-[44px] hover:border-cyan-500 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <span class="text-xs font-bold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-lg">الانضباط</span>
+                    </div>
+                    <div class="text-2xl font-black text-gray-900" id="stat-attendance-rate">0%</div>
+                    <div class="text-sm text-gray-600 font-semibold mt-0.5">نسبة الحضور المؤكد</div>
+                </div>
+
+                <div onclick="switchTab('injuries')" class="bg-white p-4 rounded-2xl shadow-sm border border-blue-100 cursor-pointer min-h-[44px] hover:border-amber-500 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-kit-medical"></i>
+                        </div>
+                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">العيادة</span>
+                    </div>
+                    <div class="text-2xl font-black text-gray-900" id="stat-active-injuries">0</div>
+                    <div class="text-sm text-gray-600 font-semibold mt-0.5">المصابون حالياً</div>
+                </div>
+
+                <div onclick="switchTab('finance')" class="bg-white p-4 rounded-2xl shadow-sm border border-blue-100 cursor-pointer min-h-[44px] hover:border-club-red transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-red-50 text-club-red flex items-center justify-center">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <span class="text-xs font-bold text-club-red bg-red-50 px-2.5 py-1 rounded-lg">الصندوق</span>
+                    </div>
+                    <div class="text-2xl font-black text-gray-900"><span id="stat-total-finance">0</span> <span class="text-sm font-bold text-gray-500">DH</span></div>
+                    <div class="text-sm text-gray-600 font-semibold mt-0.5">المساهمات المحصلة</div>
+                </div>
+            </div>
+
+            <!-- Alerts Card -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100">
+                <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-club-blue flex items-center justify-center">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base">الإشعارات والتنبيهات العاجلة</h3>
+                    </div>
+                    <button onclick="openModal('modal-add-alert')" class="admin-only hidden bg-club-blue hover:bg-club-darkBlue text-white text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>إرسال تنبيه</span>
+                    </button>
+                </div>
+                <div id="alerts-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Carpool Quick Banner -->
+            <div class="bg-gradient-to-l from-club-darkBlue to-club-blue text-white rounded-2xl p-4 shadow-md border border-club-cyan/30 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-club-cyan/20 border border-club-cyan/40 flex items-center justify-center text-club-cyan shrink-0">
+                        <i class="fa-solid fa-car-side text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 class="font-bold text-base">التنقل المشترك للحصة أو المباراة</h4>
+                        <p class="text-sm text-blue-100 mt-0.5" id="dashboard-carpool-summary">جاري تحميل الرحلات المتاحة...</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('carpool')" class="bg-club-red hover:bg-red-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shrink-0">
+                    عرض المقاعد
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 2: PLAYERS -->
+        <section id="tab-players" class="tab-content hidden space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                    <h2 class="text-lg font-extrabold text-club-darkBlue">لائحة لاعبي الفريق المعتمدين</h2>
+                    <p class="text-sm text-gray-600">تضم فقط اللاعبين الذين وافقت الإدارة على تسجيلهم</p>
+                </div>
+                <button onclick="openPlayerForm()" class="admin-only hidden bg-club-blue hover:bg-club-darkBlue text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>إضافة يدوية</span>
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-gray-400"></i>
+                    <input type="text" id="player-search" oninput="renderPlayers()" placeholder="ابحث بالاسم، رقم القميص، CIN، أو المهنة..." class="w-full bg-white border border-blue-100 rounded-xl pr-10 pl-4 py-2.5 text-base focus:outline-none focus:border-club-blue shadow-sm">
+                </div>
+
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="position-filters">
+                    <button onclick="setPosFilter('الكل')" data-pos="الكل" class="pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-club-blue text-white shrink-0">الكل</button>
+                    <button onclick="setPosFilter('حارس')" data-pos="حارس" class="pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-gray-700 border border-blue-100 shrink-0">حارس</button>
+                    <button onclick="setPosFilter('مدافع')" data-pos="مدافع" class="pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-gray-700 border border-blue-100 shrink-0">مدافع</button>
+                    <button onclick="setPosFilter('وسط')" data-pos="وسط" class="pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-gray-700 border border-blue-100 shrink-0">وسط</button>
+                    <button onclick="setPosFilter('مهاجم')" data-pos="مهاجم" class="pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-gray-700 border border-blue-100 shrink-0">مهاجم</button>
+                </div>
+            </div>
+
+            <div id="players-list" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 3: ATTENDANCE -->
+        <section id="tab-attendance" class="tab-content hidden space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                    <h2 class="text-lg font-extrabold text-club-darkBlue">الحضور والغياب وتأكيد المدرب</h2>
+                    <p class="text-sm text-gray-600">يثبت اللاعب حضوره، ثم يؤكد المدرب الحضور النهائي للجميع</p>
+                </div>
+                <button onclick="openModal('modal-new-session')" class="admin-only hidden bg-club-blue hover:bg-club-darkBlue text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    <span>حصة / مقابلة جديدة</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
+                <label for="session-select" class="block text-sm font-bold text-gray-700">اختر الحصة التدريبية أو المقابلة:</label>
+                <select id="session-select" onchange="renderAttendance()" class="w-full bg-blue-50/50 border border-blue-200 rounded-xl px-3.5 py-2.5 text-base font-bold text-gray-900"></select>
+
+                <!-- Session Status & Player Self Check-in Box -->
+                <div id="session-status-bar" class="p-3 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-between gap-2 flex-wrap"></div>
+
+                <!-- Player Self Check-in Button -->
+                <div id="player-checkin-box" class="hidden">
+                    <button onclick="playerSelfCheckIn()" id="player-checkin-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-hand-point-up"></i>
+                        <span>إثبات حضوري في هذه الحصة / المقابلة</span>
+                    </button>
+                </div>
+
+                <!-- Attendance Rows -->
+                <div id="attendance-rows" class="space-y-2.5 pt-2"></div>
+
+                <!-- Coach Final Validation Button (Admin Only) -->
+                <div id="coach-validate-box" class="admin-only hidden pt-3 border-t border-gray-100">
+                    <button onclick="validateAndLockSession()" id="coach-validate-btn" class="w-full bg-club-darkBlue hover:bg-club-blue text-white font-extrabold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-double text-club-gold"></i>
+                        <span>تأكيد واعتماد الحضور النهائي للجميع</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: INJURIES -->
+        <section id="tab-injuries" class="tab-content hidden space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                    <h2 class="text-lg font-extrabold text-club-darkBlue">العيادة الرياضية والإصابات</h2>
+                    <p class="text-sm text-gray-600">التصريح بالإصابات ومتابعة العودة للتداريب</p>
+                </div>
+                <button id="btn-report-injury" onclick="openModal('modal-add-injury')" class="bg-club-red hover:bg-red-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>تصريح بإصابة</span>
+                </button>
+            </div>
+            <div id="injuries-list" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 5: CARPOOL -->
+        <section id="tab-carpool" class="tab-content hidden space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                    <h2 class="text-lg font-extrabold text-club-darkBlue">مشاركة مقاعد السيارات</h2>
+                    <p class="text-sm text-gray-600">متاح للاعبين المعتمدين والمشرف العام والمدرب</p>
+                </div>
+                <button id="btn-add-carpool" onclick="openModal('modal-add-carpool')" class="bg-club-blue hover:bg-club-darkBlue text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-car"></i>
+                    <span>إضافة رحلة سيارة</span>
+                </button>
+            </div>
+            <div id="carpool-list" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 6: FINANCE -->
+        <section id="tab-finance" class="tab-content hidden space-y-4">
+            <div>
+                <h2 class="text-lg font-extrabold text-club-darkBlue">المساهمات المالية للاعبين</h2>
+                <p class="text-sm text-gray-600">تتبع الواجبات والدفعات وتاريخ كل مساهمة مع إمكانية حذف المساهمات المسجلة بالخطأ</p>
+            </div>
+            <div id="finance-list" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Internal Only) -->
+    <nav id="internal-bottom-nav" class="hidden fixed bottom-0 left-0 right-0 bg-white border-t border-blue-100 shadow-lg z-40">
+        <div class="max-w-2xl mx-auto px-2 py-1.5 grid grid-cols-6 gap-1">
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn nav-tap flex flex-col items-center justify-center rounded-xl text-club-blue font-bold text-xs">
+                <i class="fa-solid fa-house text-base mb-0.5"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button onclick="switchTab('players')" data-tab="players" class="nav-btn nav-tap flex flex-col items-center justify-center rounded-xl text-gray-500 font-semibold text-xs">
+                <i class="fa-solid fa-users text-base mb-0.5"></i>
+                <span>اللاعبون</span>
+            </button>
+            <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-btn nav-tap flex flex-col items-center justify-center rounded-xl text-gray-500 font-semibold text-xs">
+                <i class="fa-solid fa-clipboard-check text-base mb-0.5"></i>
+                <span>الحضور</span>
+            </button>
+            <button onclick="switchTab('injuries')" data-tab="injuries" class="nav-btn nav-tap flex flex-col items-center justify-center rounded-xl text-gray-500 font-semibold text-xs">
+                <i class="fa-solid fa-kit-medical text-base mb-0.5"></i>
+                <span>الإصابات</span>
+            </button>
+            <button onclick="switchTab('carpool')" data-tab="carpool" class="nav-btn nav-tap flex flex-col items-center justify-center rounded-xl text-gray-500 font-semibold text-xs">
+                <i class="fa-solid fa-car-side text-base mb-0.5"></i>
+                <span>السيارات</span>
+            </button>
+            <button onclick="switchTab('finance')" data-tab="finance" class="nav-btn nav-tap flex flex-col items-center justify-center rounded-xl text-gray-500 font-semibold text-xs">
+                <i class="fa-solid fa-wallet text-base mb-0.5"></i>
+                <span>المالية</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Modals Backdrop -->
+    <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/55 z-50 flex items-center justify-center p-4 overflow-y-auto">
+
+        <!-- Auth Modal: Login / Player Self-Registration / Coach Login -->
+        <div id="modal-auth" class="modal-card hidden bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 my-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-club-darkBlue">بوابة الدخول والتسجيل</h3>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-gray-700 px-2 font-bold">✕</button>
+            </div>
+
+            <!-- Auth Mode Switcher -->
+            <div class="grid grid-cols-3 gap-1.5 bg-blue-50 p-1 rounded-xl">
+                <button type="button" onclick="setAuthTab('login')" id="auth-tab-login" class="py-2 rounded-lg text-xs font-extrabold bg-club-blue text-white">دخول الأعضاء</button>
+                <button type="button" onclick="setAuthTab('register')" id="auth-tab-register" class="py-2 rounded-lg text-xs font-extrabold text-gray-700">تسجيل لاعب</button>
+                <button type="button" onclick="setAuthTab('admin')" id="auth-tab-admin" class="py-2 rounded-lg text-xs font-extrabold text-gray-700">المدرب / الإدارة</button>
+            </div>
+
+            <!-- 1. Member Login Form -->
+            <div id="auth-panel-login" class="space-y-3">
+                <input type="email" id="login-email" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="البريد الإلكتروني">
+                <input type="password" id="login-password" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="كلمة المرور">
+                <button onclick="loginWithEmail()" class="w-full bg-club-blue hover:bg-club-darkBlue text-white font-extrabold py-2.5 rounded-xl">تسجيل الدخول</button>
+                <div class="text-xs text-gray-500 bg-gray-50 p-2.5 rounded-xl border border-gray-100 space-y-1">
+                    <div class="font-bold text-gray-700">حسابات تجريبية جاهزة:</div>
+                    <div>• لاعب معتمد: <span class="font-mono text-club-blue">yassine@athleticsale.ma</span> / <span class="font-mono">123</span></div>
+                    <div>• مشرف عام: <span class="font-mono text-club-blue">amine@athleticsale.ma</span> / <span class="font-mono">123</span></div>
+                </div>
+            </div>
+
+            <!-- 2. Player Self-Registration Form -->
+            <div id="auth-panel-register" class="hidden space-y-2.5">
+                <p class="text-xs text-gray-600 bg-blue-50 p-2.5 rounded-xl">سجّل بياناتك، وسيتم إدراجك في اللائحة الرسمية فور موافقة المدرب/الإدارة.</p>
+                <input type="text" id="reg-name" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="الاسم الكامل (الاسم والنسب)">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="email" id="reg-email" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="البريد الإلكتروني">
+                    <input type="password" id="reg-password" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="كلمة المرور">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" id="reg-phone" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="رقم الهاتف">
+                    <input type="text" id="reg-cin" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="رقم البطاقة الوطنية (CIN)">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="date" id="reg-dob" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+                    <select id="reg-marital" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+                        <option value="عازب">عازب</option>
+                        <option value="متزوج">متزوج</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input type="text" id="reg-job" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="العمل / المهنة">
+                    <select id="reg-pos" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+                        <option value="حارس">حارس</option>
+                        <option value="مدافع">مدافع</option>
+                        <option value="وسط">وسط</option>
+                        <option value="مهاجم">مهاجم</option>
+                    </select>
+                    <input type="number" id="reg-num" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="رقم القميص">
+                </div>
+                <button onclick="registerNewPlayer()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl">إرسال طلب التسجيل</button>
+            </div>
+
+            <!-- 3. Coach / Admin Login Form -->
+            <div id="auth-panel-admin" class="hidden space-y-3">
+                <p class="text-xs text-gray-600">أدخل الرمز السري الخاص بالمدرب / الإدارة (الافتراضي: 2026):</p>
+                <input type="password" id="admin-pin-input" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="الرمز السري للإدارة">
+                <button onclick="verifyAdminPin()" class="w-full bg-club-darkBlue hover:bg-club-blue text-white font-extrabold py-2.5 rounded-xl">دخول المدرب / الإدارة</button>
+            </div>
+        </div>
+
+        <!-- Change PIN Modal -->
+        <div id="modal-change-pin" class="modal-card hidden bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">تغيير الرمز السري للإدارة</h3>
+            <input type="text" id="new-pin-input" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="الرمز السري الجديد">
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="saveNewPin()" class="px-4 py-2 rounded-xl bg-club-blue text-white text-sm font-bold">حفظ</button>
+            </div>
+        </div>
+
+        <!-- Add Alert Modal -->
+        <div id="modal-add-alert" class="modal-card hidden bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">إرسال تنبيه عاجل</h3>
+            <input type="text" id="alert-title" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="عنوان التنبيه">
+            <textarea id="alert-body" rows="3" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="تفاصيل الموعد أو الملعب..."></textarea>
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="addAlert()" class="px-4 py-2 rounded-xl bg-club-red text-white text-sm font-bold">إرسال</button>
+            </div>
+        </div>
+
+        <!-- Manual Player Form Modal (Admin Edit/Add) -->
+        <div id="modal-player-form" class="modal-card hidden bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">تعديل / إضافة بيانات لاعب</h3>
+            <input type="hidden" id="player-id">
+            <input type="text" id="p-name" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="الاسم الكامل">
+            <input type="email" id="p-email" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="البريد الإلكتروني">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="p-phone" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="رقم الهاتف">
+                <input type="text" id="p-cin" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="رقم البطاقة الوطنية (CIN)">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="date" id="p-dob" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+                <select id="p-marital" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+                    <option value="عازب">عازب</option>
+                    <option value="متزوج">متزوج</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="text" id="p-job" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="العمل">
+                <select id="p-pos" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+                    <option value="حارس">حارس</option>
+                    <option value="مدافع">مدافع</option>
+                    <option value="وسط">وسط</option>
+                    <option value="مهاجم">مهاجم</option>
+                </select>
+                <input type="number" id="p-num" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="رقم القميص">
+            </div>
+            <div class="flex gap-2 justify-end pt-1">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="savePlayer()" class="px-4 py-2 rounded-xl bg-club-blue text-white text-sm font-bold">حفظ</button>
+            </div>
+        </div>
+
+        <!-- Add Payment Modal -->
+        <div id="modal-add-payment" class="modal-card hidden bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">تسجيل مساهمة مالية</h3>
+            <p class="text-sm text-gray-600">اللاعب: <span id="payment-player-name" class="font-bold text-gray-900"></span></p>
+            <input type="hidden" id="payment-user-id">
+            <input type="number" id="payment-amount-input" min="1" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="أدخل المبلغ بالدرهم (DH)">
+            <input type="text" id="payment-note-input" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="ملاحظة (مثلاً: واجب شهر دجنبر)">
+            <div class="flex gap-2 justify-end pt-1">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="submitPayment()" class="px-4 py-2 rounded-xl bg-club-blue text-white text-sm font-bold">حفظ الدفعة</button>
+            </div>
+        </div>
+
+        <!-- Confirm Delete Modal (For Players & Erroneous Payments) -->
+        <div id="modal-confirm-delete" class="modal-card hidden bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center gap-2.5 text-club-red">
+                <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 class="text-lg font-extrabold" id="confirm-delete-title">تأكيد الحذف</h3>
+            </div>
+            <p class="text-sm text-gray-700 leading-relaxed" id="confirm-delete-message">هل أنت متأكد من رغبتك في الحذف؟</p>
+            <div class="flex gap-2 justify-end pt-1">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button id="confirm-delete-btn" onclick="executeConfirmedDelete()" class="px-4 py-2 rounded-xl bg-club-red hover:bg-red-700 text-white text-sm font-bold">تأكيد الحذف</button>
+            </div>
+        </div>
+
+        <!-- New Session Modal -->
+        <div id="modal-new-session" class="modal-card hidden bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">إضافة حصة تدريبية أو مقابلة</h3>
+            <input type="text" id="session-title" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="عنوان الحصة أو المقابلة">
+            <input type="date" id="session-date" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base">
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="addSession()" class="px-4 py-2 rounded-xl bg-club-blue text-white text-sm font-bold">إضافة</button>
+            </div>
+        </div>
+
+        <!-- Add Injury Modal -->
+        <div id="modal-add-injury" class="modal-card hidden bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">تصريح بإصابة لاعب</h3>
+            <input type="text" id="inj-player" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="اسم اللاعب">
+            <input type="text" id="inj-desc" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="وصف الإصابة ومكان الألم">
+            <input type="text" id="inj-return" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="العودة المتوقعة">
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="addInjury()" class="px-4 py-2 rounded-xl bg-club-red text-white text-sm font-bold">إرسال</button>
+            </div>
+        </div>
+
+        <!-- Add Carpool Modal -->
+        <div id="modal-add-carpool" class="modal-card hidden bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-club-darkBlue">إضافة رحلة سيارة</h3>
+            <input type="text" id="car-driver" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="اسم السائق">
+            <input type="text" id="car-from" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="نقطة الانطلاق في سلا">
+            <input type="text" id="car-dest" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="الوجهة (حصة تدريبية أو مقابلة)">
+            <input type="number" id="car-seats" min="1" max="7" value="3" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-base" placeholder="عدد المقاعد المتاحة">
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
+                <button onclick="addCarpool()" class="px-4 py-2 rounded-xl bg-club-blue text-white text-sm font-bold">نشر الرحلة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'athletic_sale_2026_rbac_v4';
+        const SESSION_USER_KEY = 'athletic_sale_2026_current_user_v4';
+
+        let currentTab = 'dashboard';
+        let posFilter = 'الكل';
+        let pendingDeleteAction = null;
+
+        const defaultState = {
+            adminPin: '2026',
+            users: [
+                {
+                    id: 'u1',
+                    name: 'ياسين العلمي',
+                    email: 'yassine@athleticsale.ma',
+                    password: '123',
+                    phone: '0661000001',
+                    cin: 'AE123456',
+                    dob: '1999-05-14',
+                    marital: 'عازب',
+                    job: 'طالب جامعي',
+                    pos: 'وسط',
+                    num: 8,
+                    role: 'player',
+                    status: 'approved',
+                    paid: 150,
+                    lastPayment: '2026-11-10',
+                    payments: [
+                        { id: 'pay1', amount: 100, date: '2026-10-05', note: 'انخراط الموسم' },
+                        { id: 'pay2', amount: 50, date: '2026-11-10', note: 'واجب شهر نونبر' }
+                    ]
+                },
+                {
+                    id: 'u2',
+                    name: 'أمين بنجلون',
+                    email: 'amine@athleticsale.ma',
+                    password: '123',
+                    phone: '0661000002',
+                    cin: 'AE654321',
+                    dob: '1997-09-22',
+                    marital: 'متزوج',
+                    job: 'تقني معلوميات',
+                    pos: 'مدافع',
+                    num: 4,
+                    role: 'supervisor',
+                    status: 'approved',
+                    paid: 150,
+                    lastPayment: '2026-11-12',
+                    payments: [
+                        { id: 'pay3', amount: 150, date: '2026-11-12', note: 'مساهمة فصلية' }
+                    ]
+                }
+            ],
+            alerts: [
+                { id: 'a1', title: 'موعد الحصة التدريبية', body: 'يرجى من اللاعبين إثبات حضورهم في التطبيق عند الوصول، وسيتم اعتماد الحضور من طرف المدرب في نهاية الحصة.', time: 'اليوم' }
+            ],
+            sessions: [
+                {
+                    id: 's1',
+                    title: 'حصة تدريبية - إعداد بدني وتكتيكي',
+                    date: '2026-12-02',
+                    locked: false,
+                    selfCheckIns: { u1: true },
+                    finalRecords: { u1: 'حاضر', u2: 'غائب' }
+                }
+            ],
+            injuries: [],
+            carpools: [
+                { id: 'c1', driver: 'أمين بنجلون', from: 'سيدي موسى - سلا', dest: 'حصة تدريبية', seats: 3, passengers: [] }
+            ]
+        };
+
+        function migrateUserPayments(user) {
+            if (!Array.isArray(user.payments)) {
+                user.payments = [];
+                if (Number(user.paid) > 0) {
+                    user.payments.push({
+                        id: 'pay_' + user.id + '_init',
+                        amount: Number(user.paid),
+                        date: user.lastPayment && user.lastPayment !== '-' ? user.lastPayment : new Date().toISOString().slice(0, 10),
+                        note: 'مساهمة مسجلة'
+                    });
+                }
+            }
+            recalcUserFinance(user);
+            return user;
+        }
+
+        function recalcUserFinance(user) {
+            const list = user.payments || [];
+            user.paid = list.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+            user.lastPayment = list.length ? list[list.length - 1].date : '-';
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+                parsed.users = (parsed.users || []).map(migrateUserPayments);
+                return parsed;
+            } catch {
+                return structuredClone(defaultState);
+            }
+        }
+
+        function loadCurrentUser() {
+            try {
+                const raw = localStorage.getItem(SESSION_USER_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch {
+                return null;
+            }
+        }
+
+        let state = loadState();
+        let currentUser = loadCurrentUser();
+
+        const API_URL = 'https://script.google.com/macros/s/AKfycbw6ZGk1wt5P182doU7VG97Qile-oNzP1dxbRIrwdjmb7tsxXnUqZSCcjzPn5gEt2KoA/exec';
+        let isSyncingFromCloud = false;
+
+        async function syncFromCloud(silent = true) {
+            if (!API_URL) return;
+            try {
+                const res = await fetch(API_URL + '?t=' + Date.now());
+                const remote = await res.json();
+                if (remote && Array.isArray(remote.users) && remote.users.length > 0) {
+                    isSyncingFromCloud = true;
+                    state = { ...defaultState, ...remote };
+                    state.users = state.users.map(migrateUserPayments);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    if (currentUser && currentUser.role !== 'admin') {
+                        const fresh = state.users.find(u => u.id === currentUser.id);
+                        if (fresh) {
+                            currentUser = fresh;
+                            localStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser));
+                        }
+                    }
+                    updateRoleUI();
+                    if (hasInternalAccess()) renderAll();
+                    isSyncingFromCloud = false;
+                    if (!silent) showToast('تمت مزامنة البيانات بنجاح');
+                }
+                        saveStateToCloud();
+        } catch (err) {
+                isSyncingFromCloud = false;
+                console.error('Cloud sync error:', err);
+            }
+        }
+
+        async function saveStateToCloud() {
+            if (isSyncingFromCloud || !API_URL) return;
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(state)
+                });
+            } catch (err) {
+                console.error('Cloud save error:', err);
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            if (currentUser && currentUser.role !== 'admin') {
+                const fresh = state.users.find(u => u.id === currentUser.id);
+                if (fresh) {
+                    currentUser = fresh;
+                    localStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser));
+                } else {
+                    currentUser = null;
+                    localStorage.removeItem(SESSION_USER_KEY);
+                }
+            }
+            updateRoleUI();
+            if (hasInternalAccess()) {
+                renderAll();
+            }
+        }
+
+        function setCurrentUser(userObj) {
+            currentUser = userObj;
+            if (userObj) {
+                localStorage.setItem(SESSION_USER_KEY, JSON.stringify(userObj));
+            } else {
+                localStorage.removeItem(SESSION_USER_KEY);
+            }
+            updateRoleUI();
+            if (hasInternalAccess()) {
+                renderAll();
+            }
+        }
+
+        function isAdmin() {
+            return currentUser?.role === 'admin';
+        }
+
+        function isSupervisor() {
+            return currentUser?.role === 'supervisor' && currentUser?.status === 'approved';
+        }
+
+        function isApprovedPlayer() {
+            return currentUser?.role === 'player' && currentUser?.status === 'approved';
+        }
+
+        function isPendingPlayer() {
+            return currentUser?.role === 'player' && currentUser?.status === 'pending';
+        }
+
+        function hasInternalAccess() {
+            return isAdmin() || isSupervisor() || isApprovedPlayer();
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast-enter bg-club-darkBlue text-white px-4 py-2.5 rounded-xl shadow-lg border border-club-cyan text-sm font-bold';
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+        }
+
+        function selectMobileTab(tab) {
+            document.getElementById('mobile-nav-drawer').classList.add('hidden');
+            switchTab(tab);
+        }
+
+        function switchTab(tab) {
+            if (!hasInternalAccess()) return;
+            currentTab = tab;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.classList.toggle('text-club-blue', active);
+                btn.classList.toggle('font-bold', active);
+                btn.classList.toggle('text-gray-500', !active);
+                btn.classList.toggle('font-semibold', !active);
+            });
+        }
+
+        /* ==================== CONFIRM DELETE HELPER ==================== */
+        function requestConfirmDelete(title, message, actionFn) {
+            pendingDeleteAction = actionFn;
+            document.getElementById('confirm-delete-title').textContent = title;
+            document.getElementById('confirm-delete-message').textContent = message;
+            openModal('modal-confirm-delete');
+        }
+
+        function executeConfirmedDelete() {
+            if (typeof pendingDeleteAction === 'function') {
+                pendingDeleteAction();
+            }
+            pendingDeleteAction = null;
+            closeModals();
+        }
+
+        /* ==================== AUTH & ROLES ==================== */
+        function handleHeaderAuthClick() {
+            if (currentUser) {
+                setCurrentUser(null);
+                showToast('تم تسجيل الخروج');
+            } else {
+                openAuthModal('login');
+            }
+        }
+
+        function openAuthModal(tab = 'login') {
+            openModal('modal-auth');
+            setAuthTab(tab);
+        }
+
+        function setAuthTab(tab) {
+            ['login', 'register', 'admin'].forEach(t => {
+                document.getElementById(`auth-panel-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`auth-tab-${t}`);
+                btn.className = t === tab
+                    ? 'py-2 rounded-lg text-xs font-extrabold bg-club-blue text-white'
+                    : 'py-2 rounded-lg text-xs font-extrabold text-gray-700';
+            });
+        }
+
+        function registerNewPlayer() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value.trim();
+            if (!name || !email || !password) {
+                return showToast('يرجى إدخال الاسم الكامل والبريد الإلكتروني وكلمة المرور');
+            }
+            if (state.users.some(u => u.email.toLowerCase() === email)) {
+                return showToast('هذا البريد الإلكتروني مسجل مسبقاً');
+            }
+            const newUser = {
+                id: 'u' + Date.now(),
+                name,
+                email,
+                password,
+                phone: document.getElementById('reg-phone').value.trim(),
+                cin: document.getElementById('reg-cin').value.trim(),
+                dob: document.getElementById('reg-dob').value,
+                marital: document.getElementById('reg-marital').value,
+                job: document.getElementById('reg-job').value.trim(),
+                pos: document.getElementById('reg-pos').value,
+                num: Number(document.getElementById('reg-num').value) || 0,
+                role: 'player',
+                status: 'pending',
+                paid: 0,
+                lastPayment: '-',
+                payments: []
+            };
+            state.users.push(newUser);
+            saveState();
+            setCurrentUser(newUser);
+            closeModals();
+            showToast('تم إرسال طلبك بنجاح وهو الآن قيد مراجعة المدرب');
+        }
+
+        function loginWithEmail() {
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value.trim();
+            const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!user) return showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+            if (user.status === 'rejected') return showToast('تم رفض طلب الانضمام من طرف الإدارة');
+            setCurrentUser(user);
+            closeModals();
+            showToast(`مرحباً بك، ${user.name}`);
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById('admin-pin-input').value.trim();
+            if (val === state.adminPin) {
+                setCurrentUser({ id: 'admin', name: 'المدرب / الإدارة', role: 'admin', status: 'approved' });
+                closeModals();
+                showToast('تم تفعيل وضع المدرب / الإدارة');
+            } else {
+                showToast('الرمز السري غير صحيح');
+            }
+        }
+
+        function saveNewPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (val.length < 3) return showToast('أدخل رمزاً من 3 أحرف/أرقام على الأقل');
+            state.adminPin = val;
+            saveState();
+            closeModals();
+            showToast('تم تحديث رمز الإدارة');
+        }
+
+        function approvePlayer(userId) {
+            if (!isAdmin()) return;
+            const u = state.users.find(x => x.id === userId);
+            if (u) {
+                u.status = 'approved';
+                saveState();
+                showToast(`تم قبول اللاعب ${u.name} في اللائحة الرسمية`);
+            }
+        }
+
+        function rejectPlayer(userId) {
+            if (!isAdmin()) return;
+            const u = state.users.find(x => x.id === userId);
+            if (u) {
+                u.status = 'rejected';
+                saveState();
+                showToast(`تم رفض طلب ${u.name}`);
+            }
+        }
+
+        function toggleUserRole(userId) {
+            if (!isAdmin()) return;
+            const u = state.users.find(x => x.id === userId);
+            if (u) {
+                u.role = u.role === 'supervisor' ? 'player' : 'supervisor';
+                saveState();
+                showToast(`تم تحديث صفة ${u.name} إلى ${u.role === 'supervisor' ? 'مشرف عام' : 'لاعب'}`);
+            }
+        }
+
+        /* ==================== DELETE PLAYER (ERRONEOUS REGISTRATION) ==================== */
+        function confirmDeleteUser(userId) {
+            if (!isAdmin()) return showToast('حذف اللاعبين متاح للمدرب / الإدارة فقط');
+            const u = state.users.find(x => x.id === userId);
+            if (!u) return;
+
+            requestConfirmDelete(
+                'حذف حساب لاعب مسجل بالخطأ',
+                `هل أنت متأكد من حذف اللاعب "${u.name}" نهائياً من قاعدة بيانات النادي وسجلات الحضور؟ لا يمكن التراجع عن هذه العملية.`,
+                () => {
+                    state.users = state.users.filter(x => x.id !== userId);
+                    state.sessions.forEach(s => {
+                        if (s.selfCheckIns) delete s.selfCheckIns[userId];
+                        if (s.finalRecords) delete s.finalRecords[userId];
+                    });
+                    saveState();
+                    showToast(`تم حذف اللاعب ${u.name} نهائياً`);
+                }
+            );
+        }
+
+        function updateRoleUI() {
+            const authorized = hasInternalAccess();
+            const publicView = document.getElementById('public-landing-view');
+            const internalMain = document.getElementById('internal-app-main');
+            const bottomNav = document.getElementById('internal-bottom-nav');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            const pendingBanner = document.getElementById('pending-account-banner');
+            const publicAuthActions = document.getElementById('public-auth-actions');
+
+            const dot = document.getElementById('user-badge-dot');
+            const statusText = document.getElementById('current-user-status');
+            const authBtnLabel = document.getElementById('auth-header-label');
+            const authBtnIcon = document.getElementById('auth-header-icon');
+
+            publicView.classList.toggle('hidden', authorized);
+            internalMain.classList.toggle('hidden', !authorized);
+            bottomNav.classList.toggle('hidden', !authorized);
+            document.body.classList.toggle('has-bottom-nav', authorized);
+
+            if (authorized) {
+                mobileMenuBtn.classList.remove('hidden');
+                mobileMenuBtn.classList.add('flex', 'sm:hidden');
+            } else {
+                mobileMenuBtn.classList.add('hidden');
+                mobileMenuBtn.classList.remove('flex');
+                mobileDrawer.classList.add('hidden');
+                dismissUrgentBanner();
+            }
+
+            pendingBanner.classList.toggle('hidden', !isPendingPlayer());
+            publicAuthActions.classList.toggle('hidden', isPendingPlayer());
+
+            if (!currentUser) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+                statusText.textContent = 'بوابة النادي — مرحباً بالجميع';
+                authBtnLabel.textContent = 'دخول / تسجيل';
+                authBtnIcon.className = 'fa-solid fa-right-to-bracket text-club-gold';
+            } else {
+                authBtnLabel.textContent = 'خروج';
+                authBtnIcon.className = 'fa-solid fa-right-from-bracket text-club-red';
+                if (isAdmin()) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+                    statusText.textContent = 'المدرب / الإدارة (صلاحيات كاملة)';
+                } else if (isSupervisor()) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-300 shrink-0';
+                    statusText.textContent = `${currentUser.name} — مشرف عام`;
+                } else if (isApprovedPlayer()) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+                    statusText.textContent = `${currentUser.name} — لاعب معتمد`;
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+                    statusText.textContent = `${currentUser.name} — قيد مراجعة المدرب`;
+                }
+            }
+
+            document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin()));
+
+            const injuryBtn = document.getElementById('btn-report-injury');
+            if (injuryBtn) {
+                injuryBtn.classList.toggle('hidden', isSupervisor() || !authorized);
+            }
+
+            const carpoolBtn = document.getElementById('btn-add-carpool');
+            if (carpoolBtn) {
+                carpoolBtn.classList.toggle('hidden', !authorized);
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            document.querySelectorAll('.modal-card').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModals() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
+
+        function dismissUrgentBanner() {
+            document.getElementById('live-urgent-banner').classList.add('hidden');
+        }
+
+        function addAlert() {
+            if (!isAdmin()) return showToast('متاح للمدرب / الإدارة فقط');
+            const title = document.getElementById('alert-title').value.trim();
+            const body = document.getElementById('alert-body').value.trim();
+            if (!title || !body) return showToast('يرجى إدخال العنوان والتفاصيل');
+            state.alerts.unshift({ id: 'a' + Date.now(), title, body, time: 'الآن' });
+            saveState();
+            closeModals();
+            document.getElementById('live-urgent-text').textContent = `${title}: ${body}`;
+            document.getElementById('live-urgent-banner').classList.remove('hidden');
+            document.getElementById('alert-title').value = '';
+            document.getElementById('alert-body').value = '';
+            showToast('تم إرسال التنبيه');
+        }
+
+        /* ==================== PLAYERS ==================== */
+        function setPosFilter(pos) {
+            posFilter = pos;
+            document.querySelectorAll('.pos-btn').forEach(btn => {
+                const active = btn.dataset.pos === pos;
+                btn.className = active
+                    ? 'pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-club-blue text-white shrink-0'
+                    : 'pos-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-gray-700 border border-blue-100 shrink-0';
+            });
+            renderPlayers();
+        }
+
+        function openPlayerForm(userId = null) {
+            if (!isAdmin()) return showToast('متاح للمدرب / الإدارة فقط');
+            document.getElementById('player-id').value = '';
+            ['p-name', 'p-email', 'p-phone', 'p-cin', 'p-dob', 'p-job', 'p-num'].forEach(id => document.getElementById(id).value = '');
+            if (userId) {
+                const p = state.users.find(x => x.id === userId);
+                if (p) {
+                    document.getElementById('player-id').value = p.id;
+                    document.getElementById('p-name').value = p.name;
+                    document.getElementById('p-email').value = p.email || '';
+                    document.getElementById('p-phone').value = p.phone || '';
+                    document.getElementById('p-cin').value = p.cin || '';
+                    document.getElementById('p-dob').value = p.dob || '';
+                    document.getElementById('p-marital').value = p.marital || 'عازب';
+                    document.getElementById('p-job').value = p.job || '';
+                    document.getElementById('p-pos').value = p.pos || 'وسط';
+                    document.getElementById('p-num').value = p.num || '';
+                }
+            }
+            openModal('modal-player-form');
+        }
+
+        function savePlayer() {
+            if (!isAdmin()) return;
+            const id = document.getElementById('player-id').value;
+            const name = document.getElementById('p-name').value.trim();
+            if (!name) return showToast('يرجى إدخال اسم اللاعب');
+            const existing = state.users.find(x => x.id === id);
+            const payload = {
+                id: id || ('u' + Date.now()),
+                name,
+                email: document.getElementById('p-email').value.trim() || `player${Date.now()}@athleticsale.ma`,
+                password: existing?.password || '123456',
+                phone: document.getElementById('p-phone').value.trim(),
+                cin: document.getElementById('p-cin').value.trim(),
+                dob: document.getElementById('p-dob').value,
+                marital: document.getElementById('p-marital').value,
+                job: document.getElementById('p-job').value.trim(),
+                pos: document.getElementById('p-pos').value,
+                num: Number(document.getElementById('p-num').value) || 0,
+                role: existing?.role || 'player',
+                status: 'approved',
+                paid: existing?.paid || 0,
+                lastPayment: existing?.lastPayment || '-',
+                payments: existing?.payments || []
+            };
+            if (id) {
+                state.users = state.users.map(x => x.id === id ? payload : x);
+            } else {
+                state.users.push(payload);
+            }
+            saveState();
+            closeModals();
+            showToast('تم حفظ بيانات اللاعب');
+        }
+
+        /* ==================== TWO-STEP ATTENDANCE ==================== */
+        function addSession() {
+            if (!isAdmin()) return showToast('متاح للمدرب / الإدارة فقط');
+            const title = document.getElementById('session-title').value.trim();
+            const date = document.getElementById('session-date').value || new Date().toISOString().slice(0, 10);
+            if (!title) return showToast('أدخل عنوان الحصة أو المقابلة');
+            state.sessions.unshift({
+                id: 's' + Date.now(),
+                title,
+                date,
+                locked: false,
+                selfCheckIns: {},
+                finalRecords: {}
+            });
+            saveState();
+            closeModals();
+            document.getElementById('session-title').value = '';
+            showToast('تمت إضافة الحصة / المقابلة');
+        }
+
+        function getCurrentSession() {
+            const select = document.getElementById('session-select');
+            return state.sessions.find(s => s.id === select.value) || state.sessions[0];
+        }
+
+        function playerSelfCheckIn() {
+            if (!isApprovedPlayer()) return showToast('إثبات الحضور متاح للاعبين المعتمدين فقط');
+            const session = getCurrentSession();
+            if (!session) return;
+            if (session.locked) return showToast('تم قفل واعتماد هذه الحصة من طرف المدرب');
+            session.selfCheckIns = session.selfCheckIns || {};
+            session.selfCheckIns[currentUser.id] = true;
+            session.finalRecords = session.finalRecords || {};
+            session.finalRecords[currentUser.id] = 'حاضر';
+            saveState();
+            showToast('تم إثبات حضورك بنجاح في انتظار تأكيد المدرب');
+        }
+
+        function setAttendanceStatus(sessionId, userId, status) {
+            if (!isAdmin()) return showToast('تعديل الحضور النهائي متاح للمدرب فقط');
+            const s = state.sessions.find(x => x.id === sessionId);
+            if (!s) return;
+            s.finalRecords = s.finalRecords || {};
+            s.finalRecords[userId] = status;
+            saveState();
+        }
+
+        function validateAndLockSession() {
+            if (!isAdmin()) return showToast('تأكيد الحضور النهائي متاح للمدرب فقط');
+            const session = getCurrentSession();
+            if (!session) return;
+            const approvedPlayers = state.users.filter(u => u.status === 'approved' && u.role === 'player');
+            session.finalRecords = session.finalRecords || {};
+            approvedPlayers.forEach(p => {
+                if (!session.finalRecords[p.id]) {
+                    session.finalRecords[p.id] = session.selfCheckIns?.[p.id] ? 'حاضر' : 'غائب';
+                }
+            });
+            session.locked = true;
+            saveState();
+            showToast('تم تأكيد واعتماد الحضور النهائي للجميع');
+        }
+
+        /* ==================== INJURIES ==================== */
+        function addInjury() {
+            if (!hasInternalAccess() || isSupervisor()) {
+                return showToast('غير مسموح لك بإضافة تصريح إصابة');
+            }
+            const player = document.getElementById('inj-player').value.trim();
+            const desc = document.getElementById('inj-desc').value.trim();
+            const ret = document.getElementById('inj-return').value.trim() || 'غير محدد';
+            if (!player || !desc) return showToast('يرجى إدخال اسم اللاعب ووصف الإصابة');
+            state.injuries.unshift({ id: 'i' + Date.now(), player, desc, ret, status: 'مصاب' });
+            saveState();
+            closeModals();
+            document.getElementById('inj-player').value = '';
+            document.getElementById('inj-desc').value = '';
+            document.getElementById('inj-return').value = '';
+            showToast('تم تسجيل التصريح بالإصابة');
+        }
+
+        /* ==================== CARPOOL ==================== */
+        function addCarpool() {
+            if (!hasInternalAccess()) {
+                return showToast('يرجى تسجيل الدخول كعضو معتمد أو مشرف عام');
+            }
+            const driver = document.getElementById('car-driver').value.trim() || currentUser.name;
+            const from = document.getElementById('car-from').value.trim();
+            const dest = document.getElementById('car-dest').value.trim() || 'حصة تدريبية';
+            const seats = Number(document.getElementById('car-seats').value) || 1;
+            if (!driver || !from) return showToast('يرجى إدخال اسم السائق ونقطة الانطلاق');
+            state.carpools.unshift({ id: 'c' + Date.now(), driver, from, dest, seats, passengers: [] });
+            saveState();
+            closeModals();
+            document.getElementById('car-driver').value = '';
+            document.getElementById('car-from').value = '';
+            showToast('تم نشر رحلة السيارة');
+        }
+
+        function bookSeat(carId) {
+            if (!hasInternalAccess()) {
+                return showToast('يرجى تسجيل الدخول أولاً لحجز مقعد');
+            }
+            const car = state.carpools.find(x => x.id === carId);
+            if (!car) return;
+            const remaining = car.seats - car.passengers.length;
+            if (remaining <= 0) return showToast('لا توجد مقاعد شاغرة');
+            if (car.passengers.includes(currentUser.name)) {
+                return showToast('لقد حجزت مقعداً في هذه السيارة مسبقاً');
+            }
+            car.passengers.push(currentUser.name);
+            saveState();
+            showToast(`تم حجز مقعد باسم ${currentUser.name}`);
+        }
+
+        /* ==================== FINANCE (ADD & DELETE ERRONEOUS PAYMENTS) ==================== */
+        function openAddPaymentModal(userId) {
+            if (!isAdmin()) return showToast('تحديث المالية متاح للمدرب / الإدارة فقط');
+            const p = state.users.find(x => x.id === userId);
+            if (!p) return;
+            document.getElementById('payment-user-id').value = p.id;
+            document.getElementById('payment-player-name').textContent = p.name;
+            document.getElementById('payment-amount-input').value = '';
+            document.getElementById('payment-note-input').value = '';
+            openModal('modal-add-payment');
+        }
+
+        function submitPayment() {
+            if (!isAdmin()) return showToast('تحديث المالية متاح للمدرب / الإدارة فقط');
+            const userId = document.getElementById('payment-user-id').value;
+            const amount = Number(document.getElementById('payment-amount-input').value);
+            const note = document.getElementById('payment-note-input').value.trim() || 'مساهمة مالية';
+            if (!amount || amount <= 0) return showToast('يرجى إدخال مبلغ صحيح أكبر من 0');
+            const p = state.users.find(x => x.id === userId);
+            if (p) {
+                p.payments = p.payments || [];
+                p.payments.push({
+                    id: 'pay_' + Date.now(),
+                    amount,
+                    date: new Date().toISOString().slice(0, 10),
+                    note
+                });
+                recalcUserFinance(p);
+                saveState();
+                closeModals();
+                showToast('تم تسجيل المساهمة المالية بنجاح');
+            }
+        }
+
+        function confirmDeletePayment(userId, paymentId) {
+            if (!isAdmin()) return showToast('حذف المساهمات متاح للمدرب / الإدارة فقط');
+            const p = state.users.find(x => x.id === userId);
+            if (!p || !p.payments) return;
+            const payment = p.payments.find(item => item.id === paymentId);
+            if (!payment) return;
+
+            requestConfirmDelete(
+                'حذف مساهمة مسجلة بالخطأ',
+                `هل تريد حذف مساهمة بقيمة ${payment.amount} DH (${payment.note || 'بدون ملاحظة'}) بتاريخ ${payment.date} من حساب اللاعب "${p.name}"؟`,
+                () => {
+                    p.payments = p.payments.filter(item => item.id !== paymentId);
+                    recalcUserFinance(p);
+                    saveState();
+                    showToast(`تم حذف المساهمة (${payment.amount} DH) وتحديث الرصيد`);
+                }
+            );
+        }
+
+        /* ==================== RENDER ALL (INTERNAL ONLY) ==================== */
+        function renderAll() {
+            if (!hasInternalAccess()) return;
+
+            const approvedPlayers = state.users.filter(u => u.status === 'approved' && u.role === 'player');
+            const pendingPlayers = state.users.filter(u => u.status === 'pending');
+
+            document.getElementById('stat-total-players').textContent = approvedPlayers.length;
+            document.getElementById('stat-active-injuries').textContent = state.injuries.filter(i => i.status === 'مصاب').length;
+            const totalFinance = approvedPlayers.reduce((acc, p) => acc + (Number(p.paid) || 0), 0);
+            document.getElementById('stat-total-finance').textContent = totalFinance;
+
+            let totalChecks = 0, presentChecks = 0;
+            state.sessions.forEach(s => {
+                Object.values(s.finalRecords || {}).forEach(st => {
+                    totalChecks++;
+                    if (st === 'حاضر') presentChecks++;
+                });
+            });
+            const rate = totalChecks ? Math.round((presentChecks / totalChecks) * 100) : 100;
+            document.getElementById('stat-attendance-rate').textContent = `${rate}%`;
+
+            const freeSeats = state.carpools.reduce((sum, c) => sum + Math.max(0, c.seats - c.passengers.length), 0);
+            document.getElementById('dashboard-carpool-summary').textContent = `${state.carpools.length} سيارات متاحة (${freeSeats} مقاعد شاغرة)`;
+
+            document.getElementById('pending-count-badge').textContent = `${pendingPlayers.length} قيد المراجعة`;
+            document.getElementById('pending-players-list').innerHTML = pendingPlayers.length ? pendingPlayers.map(u => `
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div>
+                            <div class="font-extrabold text-gray-900 text-base">${u.name}</div>
+                            <div class="text-xs text-gray-600">${u.email} | الهاتف: ${u.phone || '-'} | CIN: ${u.cin || '-'}</div>
+                            <div class="text-xs text-gray-600">المركز: ${u.pos} (#${u.num || '-'}) | العمل: ${u.job || '-'}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button onclick="approvePlayer('${u.id}')" class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-2 rounded-xl">قبول في اللائحة</button>
+                            <button onclick="rejectPlayer('${u.id}')" class="bg-amber-600 text-white text-xs font-extrabold px-3 py-2 rounded-xl">رفض</button>
+                            <button onclick="confirmDeleteUser('${u.id}')" title="حذف نهائي" class="bg-club-red text-white text-xs font-extrabold px-3 py-2 rounded-xl flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<p class="text-xs text-gray-500">لا توجد طلبات تسجيل جديدة قيد الانتظار.</p>';
+
+            const approvedAccounts = state.users.filter(u => u.status === 'approved');
+            document.getElementById('approved-users-roles-list').innerHTML = approvedAccounts.map(u => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex-wrap">
+                    <div>
+                        <span class="font-bold text-sm text-gray-900">${u.name}</span>
+                        <span class="mr-1.5 text-xs font-bold px-2 py-0.5 rounded-md ${u.role === 'supervisor' ? 'bg-cyan-100 text-cyan-800' : 'bg-blue-100 text-club-blue'}">
+                            ${u.role === 'supervisor' ? 'مشرف عام (ملاحظة + سيارة)' : 'لاعب معتمد'}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleUserRole('${u.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-club-darkBlue">
+                            ${u.role === 'supervisor' ? 'إرجاع كـ لاعب' : 'تعيين مشرف عام'}
+                        </button>
+                        <button onclick="confirmDeleteUser('${u.id}')" title="حذف اللاعب" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-club-red text-club-red hover:text-white border border-red-200 transition-colors">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('alerts-list').innerHTML = state.alerts.map(a => `
+                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-gray-900 text-sm">${a.title}</span>
+                        <span class="text-xs text-gray-500">${a.time}</span>
+                    </div>
+                    <p class="text-sm text-gray-700 mt-1">${a.body}</p>
+                </div>
+            `).join('');
+
+            renderPlayers();
+            renderAttendance();
+            renderInjuries();
+            renderCarpool();
+            renderFinance();
+        }
+
+        function renderPlayers() {
+            const q = document.getElementById('player-search').value.trim().toLowerCase();
+            const list = state.users.filter(p => {
+                if (p.status !== 'approved' || p.role !== 'player') return false;
+                const matchPos = posFilter === 'الكل' || p.pos === posFilter;
+                const matchQ = !q || [p.name, p.cin, p.job, String(p.num)].some(v => String(v || '').toLowerCase().includes(q));
+                return matchPos && matchQ;
+            });
+
+            document.getElementById('players-list').innerHTML = list.map(p => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-2">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div>
+                            <span class="font-extrabold text-gray-900 text-base">${p.name}</span>
+                            <span class="mr-2 text-xs font-bold bg-blue-50 text-club-blue px-2.5 py-0.5 rounded-lg">${p.pos} #${p.num || '-'}</span>
+                        </div>
+                        ${isAdmin() ? `
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openPlayerForm('${p.id}')" class="text-xs font-bold text-club-blue px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100">تعديل</button>
+                                <button onclick="confirmDeleteUser('${p.id}')" class="text-xs font-bold text-club-red px-3 py-1.5 rounded-lg bg-red-50 hover:bg-club-red hover:text-white transition-colors flex items-center gap-1">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span>حذف</span>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-gray-600">
+                        <div>الهاتف: <span class="font-semibold text-gray-800">${p.phone || '-'}</span></div>
+                        <div>CIN: <span class="font-semibold text-gray-800">${p.cin || '-'}</span></div>
+                        <div>الازدياد: <span class="font-semibold text-gray-800">${p.dob || '-'}</span></div>
+                        <div>الحالة: <span class="font-semibold text-gray-800">${p.marital || '-'}</span></div>
+                        <div class="sm:col-span-2">العمل: <span class="font-semibold text-gray-800">${p.job || '-'}</span></div>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-sm text-gray-500 text-center py-6">لا يوجد لاعبون معتمدون مطابقون للبحث.</p>';
+        }
+
+        function renderAttendance() {
+            const select = document.getElementById('session-select');
+            const prevVal = select.value;
+            select.innerHTML = state.sessions.map(s => `<option value="${s.id}">${s.title} (${s.date})</option>`).join('');
+            if (prevVal && state.sessions.some(s => s.id === prevVal)) select.value = prevVal;
+
+            const currentSession = getCurrentSession();
+            if (!currentSession) {
+                document.getElementById('attendance-rows').innerHTML = '<p class="text-sm text-gray-500">لا توجد حصص مسجلة.</p>';
+                return;
+            }
+
+            document.getElementById('session-status-bar').innerHTML = `
+                <span class="text-xs font-extrabold ${currentSession.locked ? 'text-emerald-700' : 'text-amber-700'}">
+                    ${currentSession.locked ? '✅ تم تأكيد واعتماد الحضور النهائي من طرف المدرب' : '⏳ الحصة مفتوحة — في انتظار إثبات حضور اللاعبين وتأكيد المدرب'}
+                </span>
+            `;
+
+            const checkInBox = document.getElementById('player-checkin-box');
+            const checkInBtn = document.getElementById('player-checkin-btn');
+            if (isApprovedPlayer() && !currentSession.locked) {
+                checkInBox.classList.remove('hidden');
+                const alreadyChecked = Boolean(currentSession.selfCheckIns?.[currentUser.id]);
+                checkInBtn.innerHTML = alreadyChecked
+                    ? '<i class="fa-solid fa-circle-check"></i><span>تم تسجيل إثبات حضورك (في انتظار تأكيد المدرب)</span>'
+                    : '<i class="fa-solid fa-hand-point-up"></i><span>إثبات حضوري في هذه الحصة / المقابلة</span>';
+            } else {
+                checkInBox.classList.add('hidden');
+            }
+
+            const approvedPlayers = state.users.filter(u => u.status === 'approved' && u.role === 'player');
+            document.getElementById('attendance-rows').innerHTML = approvedPlayers.map(p => {
+                const selfChecked = Boolean(currentSession.selfCheckIns?.[p.id]);
+                const finalStatus = currentSession.finalRecords?.[p.id] || (selfChecked ? 'حاضر' : 'غائب');
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-gray-50 border border-gray-100 flex-wrap">
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm">${p.name}</div>
+                            <div class="text-xs ${selfChecked ? 'text-emerald-600 font-bold' : 'text-gray-400'}">
+                                ${selfChecked ? '✓ أثبت حضوره بنفسه' : 'لم يثبت حضوره بعد'}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${isAdmin() ? `
+                                <button onclick="setAttendanceStatus('${currentSession.id}','${p.id}','حاضر')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${finalStatus === 'حاضر' ? 'bg-emerald-600 text-white' : 'bg-white border text-gray-700'}">حاضر</button>
+                                <button onclick="setAttendanceStatus('${currentSession.id}','${p.id}','غائب')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${finalStatus === 'غائب' ? 'bg-club-red text-white' : 'bg-white border text-gray-700'}">غائب</button>
+                            ` : `
+                                <span class="px-3 py-1.5 rounded-lg text-xs font-extrabold ${finalStatus === 'حاضر' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                    ${finalStatus} ${currentSession.locked ? '(مؤكد)' : ''}
+                                </span>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderInjuries() {
+            document.getElementById('injuries-list').innerHTML = state.injuries.length ? state.injuries.map(i => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-100 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-gray-900 text-base">${i.player}</span>
+                        <span class="text-xs font-bold bg-red-50 text-club-red px-2.5 py-1 rounded-lg">${i.status}</span>
+                    </div>
+                    <p class="text-sm text-gray-700">${i.desc}</p>
+                    <p class="text-xs font-semibold text-gray-500">العودة المتوقعة: ${i.ret}</p>
+                </div>
+            `).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-sm text-gray-500 border border-blue-100">لا توجد إصابات مسجلة حالياً.</div>';
+        }
+
+        function renderCarpool() {
+            document.getElementById('carpool-list').innerHTML = state.carpools.map(c => {
+                const free = Math.max(0, c.seats - c.passengers.length);
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div>
+                                <div class="font-extrabold text-gray-900 text-base">${c.driver}</div>
+                                <div class="text-sm text-gray-600">من: ${c.from} — إلى: ${c.dest}</div>
+                            </div>
+                            <button onclick="bookSeat('${c.id}')" class="bg-club-blue hover:bg-club-darkBlue text-white text-sm font-bold px-3.5 py-2 rounded-xl">
+                                طلب / حجز مقعد (${free} متاح)
+                            </button>
+                        </div>
+                        <div class="text-xs text-gray-500">الركاب: ${c.passengers.length ? c.passengers.join('، ') : 'لا يوجد ركاب بعد'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFinance() {
+            const approvedPlayers = state.users.filter(u => u.status === 'approved' && u.role === 'player');
+            document.getElementById('finance-list').innerHTML = approvedPlayers.map(p => {
+                const payments = p.payments || [];
+                const paymentsHtml = payments.length ? `
+                    <div class="pt-2.5 border-t border-blue-50 space-y-1.5">
+                        <div class="text-xs font-extrabold text-gray-500">سجل المساهمات المسجلة:</div>
+                        ${payments.map(pay => `
+                            <div class="flex items-center justify-between gap-2 bg-blue-50/60 px-3 py-2 rounded-xl text-xs">
+                                <div class="min-w-0">
+                                    <span class="font-extrabold text-club-darkBlue">${pay.amount} DH</span>
+                                    <span class="text-gray-600 mx-1">• ${pay.note || 'مساهمة'}</span>
+                                    <span class="text-gray-400">(${pay.date})</span>
+                                </div>
+                                ${isAdmin() ? `
+                                    <button onclick="confirmDeletePayment('${p.id}', '${pay.id}')" title="حذف هذه المساهمة الخاطئة" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-red-50 hover:bg-club-red text-club-red hover:text-white border border-red-200 font-bold transition-colors shrink-0 flex items-center gap-1">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        <span>حذف</span>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '<div class="pt-2 border-t border-blue-50 text-xs text-gray-400">لا توجد مساهمات مسجلة لهذا اللاعب بعد.</div>';
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-2.5">
+                        <div class="flex items-center justify-between gap-3 flex-wrap">
+                            <div>
+                                <div class="font-extrabold text-gray-900 text-base">${p.name}</div>
+                                <div class="text-sm text-gray-600">مجموع المدفوع: <span class="font-extrabold text-club-blue">${p.paid || 0} DH</span> | آخر دفعة: ${p.lastPayment || '-'}</div>
+                            </div>
+                            ${isAdmin() ? `<button onclick="openAddPaymentModal('${p.id}')" class="bg-club-blue hover:bg-club-darkBlue text-white text-sm font-bold px-3.5 py-2 rounded-xl">+ تسجيل دفعة</button>` : ''}
+                        </div>
+                        ${paymentsHtml}
+                    </div>
+                `;
+            }).join('') || '<div class="bg-white rounded-2xl p-6 text-center text-sm text-gray-500 border border-blue-100">لا يوجد لاعبون معتمدون حالياً.</div>';
+        }
+
+        updateRoleUI();
+        if (hasInternalAccess()) {
+            renderAll();
+        }
+    
+        syncFromCloud();
+        setInterval(() => syncFromCloud(true), 30000);
+    </script>
+</body>
+</html>
